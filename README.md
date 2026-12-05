@@ -11,20 +11,31 @@
   <a href="README.ja.md"><img src="docs/images/ui/lang-ja.png" alt="日本語" width="122"></a></p>
 </div>
 
-GEO is a server-side Fabric mod for dense mob farms. It reduces client-side load by limiting the mobs each player tracks. Built for Bedrock players connecting through Geyser, it can also target Java players.
+GEO is a server-side Fabric mod that reduces client-side load around crowded mob farms. It was built for Bedrock players connecting through Geyser, but also supports Java players.
 
 ## How it works
 
-![Measured example: 2,756 zombies remain on the server; the player tracks 16 of 2,747 eligible zombies in the dense group](docs/images/tracking-en.png)
+![Measured example: 2,756 zombies on the server, with 16 tracked out of 2,747 eligible zombies in one dense group](docs/images/tracking-en.png)
 
-GEO limits tracking rather than deleting or merging mobs. Mob AI and spawning remain unchanged.
+GEO limits which mobs a player tracks, rather than removing or merging mobs. Mob AI and spawning are unchanged.
 
-| Feature | What it does |
-| --- | --- |
-| Automatic detection | Limits tracking in dense groups and releases the limit as they disperse |
-| Personal limits | Players can change and save their own tracking limits |
-| Gradual expansion | Spreads additional tracking when an automatic limit is increased |
-| Manual regions | Applies separate limits to designated areas |
+### What happens when you defeat a mob?
+
+![With a limit of 16, defeating four tracked mobs leaves 12 temporarily; four existing mobs become tracked, restoring the count to 16](docs/images/replenish-en.png)
+
+As mobs are defeated, other mobs already on the server become visible. GEO does not spawn replacements.
+
+<sub>Note: Illustrated with enough eligible mobs within tracking range. Updates may take time; the actual rendered count can differ from the server-side tracking count.</sub>
+
+### Automatic density detection
+
+![Default settings: normal tracking at 24 mobs, a limit of 16 when the group reaches 64, release at 31; once active, the limit stays on at 32–63 mobs](docs/images/density-en.png)
+
+Zombies and skeletons are enabled by default. You can also set separate limits for manually defined regions.
+
+### Who gets optimized?
+
+![BEDROCK: Bedrock players (default); MANUAL: named players; BOTH: Bedrock and named players; ALL: all players](docs/images/target-modes-en.png)
 
 ## Performance
 
@@ -71,20 +82,19 @@ No client mod is required. By default, GEO targets Bedrock players and automatic
 
 ## Usage
 
-The default automatic limit is 16 mobs per dense group per targeted player. Enter `/eo preset light` in game to change your limit to 8.
+Players can change their own automatic tracking limit per dense group. Personal settings persist across sessions.
 
-| Preset | Limit |
-| --- | ---: |
-| `ultra` | 4 |
-| `light` | 8 |
-| `standard` | 16 |
-| `balanced` | 32 |
-| `visible` | 64 |
-| `high` | 128 |
+![Preset limits: ultra 4, light 8, standard 16, balanced 32, visible 64, high 128](docs/images/presets-en.png)
 
-Use `/eo limit <count>` to set a custom limit or `/eo reset` to restore the server default, subject to the server cap.
+For example, set the limit to eight mobs:
 
-<sub>Note: Use <code>/entityoptimizerself</code> if another mod already provides the <code>/eo</code> alias.</sub>
+```text
+/eo preset light
+```
+
+Use `/eo limit <count>` to set a custom limit or `/eo reset` to restore the server default, subject to the server cap. When an automatic limit is raised, GEO spreads out additional tracking to reduce sudden load.
+
+<sub>Note: Personal limits apply to automatic detection. Use <code>/entityoptimizerself</code> if another mod already provides the <code>/eo</code> alias.</sub>
 
 ## Documentation
 
