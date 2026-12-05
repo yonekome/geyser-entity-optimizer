@@ -39,9 +39,9 @@ Zombies and skeletons are enabled by default. You can also set separate limits f
 
 ## Performance
 
-Measured with v0.9.0-alpha and one Bedrock player near a zombie farm.
+Measured with v0.9.0-alpha and one Bedrock player in a world with 2,756 zombies, using an enabled / disabled / re-enabled comparison.
 
-![Observed client frame rate: 90 FPS; mean server MSPT: 79.33 ms; GEO-related JFR execution sample share: 0.461%](docs/images/ui/metrics-en.png)
+![Mean FPS readings: 90.75 with GEO enabled, 4.00 with GEO disabled; about 22.69 times as high with GEO enabled](docs/images/ui/metrics-en.png)
 
 ### Test environment
 
@@ -63,7 +63,9 @@ Measured with v0.9.0-alpha and one Bedrock player near a zombie farm.
 | Graphics | Simple; 10-chunk render distance |
 | FPS measurement | Built-in OS game mode FPS monitor |
 
-<sub>Note: Connected through Geyser / Floodgate. 90 FPS is an observed reading, not an average. No controlled GEO-off comparison was performed. JFR sample share is not CPU utilization.</sub>
+With GEO disabled, blocks failed to display correctly and the player could not open a chest. Normal gameplay returned after GEO was re-enabled.
+
+<sub>Note: Connected through Geyser / Floodgate. FPS values are means of 12 enabled readings and six disabled readings. Results are specific to this device and test environment and do not guarantee gains elsewhere.</sub>
 
 <a href="docs/benchmark.md"><img src="docs/images/ui/benchmark-en.png" alt="Benchmark details" width="224"></a>
 
