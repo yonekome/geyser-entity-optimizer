@@ -1,0 +1,58 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+repositories {
+    mavenCentral()
+
+    maven {
+        name = 'OpenCollab'
+        url = 'https://repo.opencollab.dev/main/'
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+
+    implementation "net.fabricmc:fabric-loader:${loader_version}"
+
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+
+    compileOnly("org.geysermc.floodgate:api:${floodgate_api_version}") {
+        transitive = false
+    }
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+
+    withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+tasks.withType(AbstractArchiveTask).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
+configurations.configureEach {
+    if (name in ['compileClasspath', 'runtimeClasspath']) {
+        resolutionStrategy.activateDependencyLocking()
+    }
+}
+
+dependencyLocking {
+    ignoredDependencies.add('org.geysermc.floodgate:api')
+}
+
+tasks.withType(Jar).configureEach {
+    from(rootProject.file("LICENSE")) {
+        rename { "LICENSE_geyser-entity-optimizer" }
+    }
+}

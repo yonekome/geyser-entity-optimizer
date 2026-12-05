@@ -1,0 +1,18 @@
+.gradle/
+build/
+run/
+classes/
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+.idea/
+.vscode/
+*.iml
+
+# Local development files
+*.bak
+*.log
+*.tmp
+*.jfr
+*.class
+.env
+.env.*

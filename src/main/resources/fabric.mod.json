@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "geyser_entity_optimizer",
+  "version": "0.9.0-alpha",
+  "name": "Geyser Entity Optimizer",
+  "description": "A lightweight server-side Fabric mod that reduces entity tracking for Bedrock players in dense mob farms without removing entities or altering server-side mob behavior.",
+  "environment": "server",
+  "mixins": [
+    "entityoptimizer.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabric-command-api-v2": "*"
+  },
+  "entrypoints": {
+    "main": [
+      "lab.optimizer.OptimizerCommands"
+    ]
+  },
+  "suggests": {
+    "floodgate": "*"
+  },
+  "authors": [
+    "yonekome"
+  ],
+  "license": "MIT",
+  "icon": "assets/geyser_entity_optimizer/icon.png",
+  "contact": {
+    "homepage": "https://github.com/yonekome/geyser-entity-optimizer",
+    "sources": "https://github.com/yonekome/geyser-entity-optimizer",
+    "issues": "https://github.com/yonekome/geyser-entity-optimizer/issues"
+  }
+}
