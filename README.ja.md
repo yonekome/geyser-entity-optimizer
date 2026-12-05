@@ -47,6 +47,7 @@ v0.9.0-alphaで、統合版プレイヤー1人がゾンビトラップ付近に�
 
 | サーバー | 仕様 |
 | --- | --- |
+| 機種 | youyeetoo BY53 |
 | CPU | Intel N150（4コア / 4スレッド） |
 | メモリ | 12 GB（Javaヒープ 2～4 GiB） |
 | OS | Ubuntu Server 24.04 |

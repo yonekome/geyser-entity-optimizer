@@ -47,6 +47,7 @@ Measured with v0.9.0-alpha and one Bedrock player near a zombie farm.
 
 | Server | Specification |
 | --- | --- |
+| Model | youyeetoo BY53 |
 | CPU | Intel N150 (4 cores / 4 threads) |
 | Memory | 12 GB (Java heap 2–4 GiB) |
 | OS | Ubuntu Server 24.04 |

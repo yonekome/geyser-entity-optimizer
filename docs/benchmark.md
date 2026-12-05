@@ -3,11 +3,11 @@
 <p align="center"><img src="../docs/images/ui/lang-en-active.png" alt="English (current)" width="122">
   <a href="benchmark.ja.md"><img src="../docs/images/ui/lang-ja.png" alt="日本語" width="122"></a></p>
 
-[Back to README](../README.md)
+<a href="../README.md"><img src="../docs/images/ui/back-en.png" alt="Back to README" width="224"></a>
 
 | Item | Test conditions |
 | --- | --- |
-| Server | Intel N150 / 12 GB installed RAM / Ubuntu Server 24.04 |
+| Server | youyeetoo BY53 / Intel N150 / 12 GB installed RAM / Ubuntu Server 24.04 |
 | Java | OpenJDK 25, `-Xms2G -Xmx4G` |
 | Client | Xiaomi Pad 5 / Snapdragon 860 / 6 GB RAM / 120 Hz |
 | Client OS | Android 17 (custom ROM: Project Infinity X 4.2) |

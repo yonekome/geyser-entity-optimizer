@@ -3,7 +3,7 @@
 <p align="center"><img src="../docs/images/ui/lang-en-active.png" alt="English (current)" width="122">
   <a href="guide.ja.md"><img src="../docs/images/ui/lang-ja.png" alt="日本語" width="122"></a></p>
 
-[Back to README](../README.md)
+<a href="../README.md"><img src="../docs/images/ui/back-en.png" alt="Back to README" width="224"></a>
 
 ## Commands
 

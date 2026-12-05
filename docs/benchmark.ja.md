@@ -3,11 +3,11 @@
 <p align="center"><a href="benchmark.md"><img src="../docs/images/ui/lang-en.png" alt="English" width="122"></a>
   <img src="../docs/images/ui/lang-ja-active.png" alt="日本語（表示中）" width="122"></p>
 
-[READMEに戻る](../README.ja.md)
+<a href="../README.ja.md"><img src="../docs/images/ui/back-ja.png" alt="READMEに戻る" width="224"></a>
 
 | 項目 | 条件 |
 | --- | --- |
-| サーバー | Intel N150 / 搭載メモリ12 GB / Ubuntu Server 24.04 |
+| サーバー | youyeetoo BY53 / Intel N150 / 搭載メモリ12 GB / Ubuntu Server 24.04 |
 | Java | OpenJDK 25、`-Xms2G -Xmx4G` |
 | クライアント | Xiaomi Pad 5 / Snapdragon 860 / RAM 6 GB / 120 Hz |
 | クライアントOS | Android 17（カスタムROM：Project Infinity X 4.2） |

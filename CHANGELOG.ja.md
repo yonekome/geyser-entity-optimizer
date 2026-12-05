@@ -2,7 +2,7 @@
 
 <p align="center"><a href="CHANGELOG.md"><img src="docs/images/ui/lang-en.png" alt="English" width="122"></a> <img src="docs/images/ui/lang-ja-active.png" alt="日本語（表示中）" width="122"></p>
 
-[READMEに戻る](README.ja.md)
+<a href="README.ja.md"><img src="docs/images/ui/back-ja.png" alt="READMEに戻る" width="224"></a>
 
 ## 0.9.0-alpha — 未リリース
 
