@@ -140,7 +140,7 @@ Coordinates are illustrative; replace them with your farm's bounds. Minimum boun
 ## Compatibility and limitations
 
 - Alpha software: back up your world and configurations before installing or upgrading. Test with your modpack first.
-- Tested on Minecraft 26.3 with Fabric, Geyser/Floodgate, Lithium and PandaOcclusion in the development environment. Compatibility with every version or combination of tracking-related mods is not guaranteed.
+- Tested on Minecraft 26.4 and 26.4.1. Geyser/Floodgate integration was tested on 26.4.1. Compatibility with every version or combination of tracking-related mods is not guaranteed.
 - GEO limits entity tracking, not server-side mob counts. Hidden mobs may still interact with the player and world, and client-side interactions with untracked mobs can be affected. Use appropriate limits in gameplay areas.
 - Automatic detection is limited to the supported mob types. Riding mobs and mobs carrying passengers are excluded from the tracking optimization.
 - Tracking changes are periodically reconciled; temporary overshoot or delayed restoration can occur. The expansion budget is not a universal packet or entity-spawn rate limit.

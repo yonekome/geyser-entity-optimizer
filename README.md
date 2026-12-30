@@ -3,8 +3,8 @@
   <h1>Geyser Entity Optimizer</h1>
   <p>
     <img src="https://img.shields.io/badge/Loader-Fabric-A9D9EE" alt="Fabric">
-    <img src="https://img.shields.io/badge/Minecraft-26.3-B6DCC9" alt="Minecraft 26.3">
-    <img src="https://img.shields.io/badge/Version-0.9.0--alpha-D1C4EF" alt="0.9.0-alpha">
+    <img src="https://img.shields.io/badge/Minecraft-26.4%20%2B%2026.4.1-B6DCC9" alt="Minecraft 26.4 / 26.4.1">
+    <img src="https://img.shields.io/badge/Version-0.9.1--alpha-D1C4EF" alt="0.9.1-alpha">
     <img src="https://img.shields.io/badge/License-MIT-F4D9AE" alt="MIT">
   </p>
   <p align="center"><img src="docs/images/ui/lang-en-active.png" alt="English (current)" width="122">
@@ -25,7 +25,7 @@ GEO limits which mobs a player tracks, rather than removing or merging mobs. Mob
 
 As mobs are defeated, other mobs already on the server become visible. GEO does not spawn replacements.
 
-<sub>Note: Illustrated with enough eligible mobs within tracking range. Updates may take time; the actual rendered count can differ from the server-side tracking count.</sub>
+Illustrated with enough eligible mobs within tracking range. Updates may take time; the actual rendered count can differ from the server-side tracking count.
 
 ### Automatic density detection
 
@@ -39,39 +39,28 @@ Zombies and skeletons are enabled by default. You can also set separate limits f
 
 ## Performance
 
-Measured with v0.9.0-alpha and one Bedrock player in a world with 2,756 zombies, using an enabled / disabled / re-enabled comparison.
+Tested on Minecraft 26.4.1 with increasing numbers of zombies and one Bedrock player.
 
-![Mean FPS readings: 90.75 with GEO enabled, 4.00 with GEO disabled; about 22.69 times as high with GEO enabled](docs/images/ui/metrics-en.png)
+**Up to 12x higher FPS.** GEO maintained 120 FPS with 2,000 zombies by limiting tracking to 16 entities.
+
+| Zombies | GEO enabled | GEO disabled | Improvement |
+| ---: | ---: | ---: | ---: |
+| 500 | 120 FPS | 39.33 FPS | 3.05x |
+| 1,000 | 120 FPS | 21.83 FPS | 5.50x |
+| 2,000 | 120 FPS | 10.00 FPS | 12.00x |
 
 ### Test environment
 
-| Server | Specification |
-| --- | --- |
-| Model | youyeetoo BY53 |
-| CPU | Intel N150 (4 cores / 4 threads) |
-| Memory | 12 GB (Java heap 2–4 GiB) |
-| OS | Ubuntu Server 24.04 |
-| Game | Java Edition 26.3 / Java 25 |
-
-| Client | Specification |
-| --- | --- |
-| Device | Xiaomi Pad 5 |
-| SoC / memory | Snapdragon 860 / 6 GB |
-| OS | Android 17 (Project Infinity X 4.2) |
-| Display | 120 Hz |
-| Game | Bedrock Edition 1.26.66.1 |
-| Graphics | Simple; 10-chunk render distance |
-| FPS measurement | Built-in OS game mode FPS monitor |
-
-With GEO disabled, blocks failed to display correctly and the player could not open a chest. Normal gameplay returned after GEO was re-enabled.
-
-<sub>Note: Connected through Geyser / Floodgate. FPS values are means of 12 enabled readings and six disabled readings. Results are specific to this device and test environment and do not guarantee gains elsewhere.</sub>
+- Intel N150 / 12 GB RAM / Ubuntu Server 24.04
+- Minecraft Java Edition 26.4.1 / Java 25
+- One Bedrock player via Geyser and Floodgate
+- FPS cap: 120; tracking limit: 16
 
 <a href="docs/benchmark.md"><img src="docs/images/ui/benchmark-en.png" alt="Benchmark details" width="224"></a>
 
 ## Installation
 
-Minecraft 26.3 / Fabric Loader 0.20.1+ / Java 25+ / Fabric API (Command API v2)
+Minecraft 26.4 / 26.4.1 / Fabric Loader 0.20.1+ / Java 25+ / Fabric API
 
 Install Geyser and Floodgate when targeting Bedrock players.
 
@@ -97,7 +86,7 @@ For example, set the limit to eight mobs:
 
 Use `/eo limit <count>` to set a custom limit or `/eo reset` to restore the server default, subject to the server cap. When an automatic limit is raised, GEO spreads out additional tracking to reduce sudden load.
 
-<sub>Note: Personal limits apply to automatic detection. Use <code>/entityoptimizerself</code> if another mod already provides the <code>/eo</code> alias.</sub>
+Personal limits apply to automatic detection. Use <code>/entityoptimizerself</code> if another mod already provides the <code>/eo</code> alias.
 
 ## Documentation
 
@@ -118,4 +107,4 @@ Untracked mobs remain active on the server and may affect collisions and interac
 
 ---
 
-<sub>MIT License · Copyright (c) 2026 yonekome<br>An independent project, not an official GeyserMC or Minecraft product.</sub>
+MIT License · Copyright (c) 2026 yonekome<br>An independent project, not an official GeyserMC or Minecraft product.

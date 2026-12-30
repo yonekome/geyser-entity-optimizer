@@ -1,6 +1,22 @@
 # Changelog
 
-## [0.9.0-alpha] - Unreleased
+## [0.9.1-alpha] - 2026-12-30
+
+### Compatibility and improvements
+
+- Shared JAR for Minecraft 26.4 and 26.4.1.
+- Updated command arguments and permission APIs.
+- Preserved existing tracking logic and player settings.
+
+### Validated
+
+- Startup and tracking control on both Minecraft versions.
+- Settings persistence, hysteresis and tracking expansion limits.
+- Geyser and Floodgate integration on Minecraft 26.4.1.
+- Benchmarks with 500, 1,000 and 2,000 zombies.
+- Up to 12x higher FPS.
+
+## [0.9.0-alpha] - 2026-12-05
 
 ### Added
 - Automatic generation of default configuration files.

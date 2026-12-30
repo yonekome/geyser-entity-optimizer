@@ -3,8 +3,8 @@
   <h1>Geyser Entity Optimizer</h1>
   <p>
     <img src="https://img.shields.io/badge/Loader-Fabric-A9D9EE" alt="Fabric">
-    <img src="https://img.shields.io/badge/Minecraft-26.3-B6DCC9" alt="Minecraft 26.3">
-    <img src="https://img.shields.io/badge/Version-0.9.0--alpha-D1C4EF" alt="0.9.0-alpha">
+    <img src="https://img.shields.io/badge/Minecraft-26.4%20%2B%2026.4.1-B6DCC9" alt="Minecraft 26.4 / 26.4.1">
+    <img src="https://img.shields.io/badge/Version-0.9.1--alpha-D1C4EF" alt="0.9.1-alpha">
     <img src="https://img.shields.io/badge/License-MIT-F4D9AE" alt="MIT">
   </p>
   <p align="center"><a href="README.md"><img src="docs/images/ui/lang-en.png" alt="English" width="122"></a>
@@ -25,7 +25,7 @@ GEOはモブを削除・統合せず、プレイヤーに送る情報を絞っ�
 
 倒すと、まだサーバーにいるモブが順次見えるようになります。新しくモブをスポーンさせるわけではありません。
 
-<sub>※ 十分な対象モブが残り、追跡範囲内にいる場合の例です。補充には更新処理による遅れがあり、実際の描画数と追跡数は異なる場合があります。</sub>
+十分な対象モブが残り、追跡範囲内にいる場合の例です。補充には更新処理による遅れがあり、実際の描画数と追跡数は異なる場合があります。
 
 ### 密集した場所を自動で検出
 
@@ -39,39 +39,28 @@ GEOはモブを削除・統合せず、プレイヤーに送る情報を絞っ�
 
 ## 性能測定
 
-v0.9.0-alphaで、ゾンビ2,756体がいる環境に統合版プレイヤー1人が接続し、GEOの有効・無効・再有効を比較しました。
+Minecraft 26.4.1で、モブ数を変えながら統合版の描画性能を測定しました。
 
-![GEO有効時90.75 FPS、無効時4.00 FPS、有効時は無効時の約22.69倍（観測値の平均）](docs/images/ui/metrics-ja.png)
+**最大12倍のFPS改善。** ゾンビ2,000体でも追跡数を16体に抑え、120 FPSを維持しました。
+
+| ゾンビ数 | GEO有効 | GEO無効 | 改善倍率 |
+| ---: | ---: | ---: | ---: |
+| 500 | 120 FPS | 39.33 FPS | 3.05x |
+| 1,000 | 120 FPS | 21.83 FPS | 5.50x |
+| 2,000 | 120 FPS | 10.00 FPS | 12.00x |
 
 ### 測定環境
 
-| サーバー | 仕様 |
-| --- | --- |
-| 機種 | youyeetoo BY53 |
-| CPU | Intel N150（4コア / 4スレッド） |
-| メモリ | 12 GB（Javaヒープ 2～4 GiB） |
-| OS | Ubuntu Server 24.04 |
-| ゲーム | Java版 26.3 / Java 25 |
+- Intel N150 / メモリ12 GB / Ubuntu Server 24.04
+- Minecraft Java版 26.4.1 / Java 25
+- Geyser・Floodgate経由の統合版プレイヤー1人
+- FPS上限120、追跡上限16体
 
-| クライアント | 仕様 |
-| --- | --- |
-| 端末 | Xiaomi Pad 5 |
-| SoC・メモリ | Snapdragon 860 / 6 GB |
-| OS | Android 17（Project Infinity X 4.2） |
-| ディスプレイ | 120 Hz |
-| ゲーム | 統合版 1.26.66.1 |
-| 描画設定 | シンプル・描画距離10チャンク |
-| FPS測定 | OSのゲームモード内蔵FPSモニター |
-
-無効時はブロックの表示不良やチェストを開けない状態が発生し、再有効化後は正常に戻りました。
-
-<sub>※ Geyser / Floodgate経由で接続。有効時は12回、無効時は6回のFPS観測値の平均です。単一端末・単一環境での結果であり、他の環境での性能向上を保証するものではありません。</sub>
-
-<a href="docs/benchmark.ja.md"><img src="docs/images/ui/benchmark-ja.png" alt="測定条件・詳細データ" width="224"></a>
+<a href="docs/benchmark.ja.md"><img src="docs/images/ui/benchmark-ja.png" alt="測定結果の詳細" width="224"></a>
 
 ## 導入方法
 
-Minecraft 26.3 / Fabric Loader 0.20.1以上 / Java 25以上 / Fabric API（Command API v2）
+Minecraft 26.4 / 26.4.1 / Fabric Loader 0.20.1以上 / Java 25以上 / Fabric API
 
 統合版を対象にする場合はGeyserとFloodgateも必要です。
 
@@ -97,7 +86,7 @@ Minecraft 26.3 / Fabric Loader 0.20.1以上 / Java 25以上 / Fabric API（Comma
 
 `/eo limit <数>` で任意の上限に変更し、`/eo reset` で標準値に戻せます。設定できる範囲はサーバー側の上限に従います。上限を増やすときは追加追跡を段階的に行い、急な負荷増加を抑えます。
 
-<sub>※ 個別設定は自動密集検出に適用されます。<code>/eo</code> が他のMODで使われている場合は <code>/entityoptimizerself</code> を使用してください。</sub>
+個別設定は自動密集検出に適用されます。<code>/eo</code> が他のMODで使われている場合は <code>/entityoptimizerself</code> を使用してください。
 
 ## ドキュメント
 
@@ -118,4 +107,4 @@ Minecraft 26.3 / Fabric Loader 0.20.1以上 / Java 25以上 / Fabric API（Comma
 
 ---
 
-<sub>MIT License · Copyright (c) 2026 yonekome<br>GeyserMC・Minecraftとは独立した個人開発のMODです。</sub>
+MIT License · Copyright (c) 2026 yonekome<br>GeyserMC・Minecraftとは独立した個人開発のMODです。

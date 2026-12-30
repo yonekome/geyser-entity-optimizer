@@ -7,9 +7,10 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.permissions.Permissions;
+import net.minecraft.server.permissions.PermissionCheck;
 
-import com.mojang.brigadier.arguments.StringArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
 
 public final class OptimizerCommands implements ModInitializer {
 
@@ -23,9 +24,9 @@ public final class OptimizerCommands implements ModInitializer {
 
             dispatcher.register(
                 Commands.literal("entityoptimizer")
-                .requires(source ->
-                    source.permissions().hasPermission(
-                        Permissions.COMMANDS_ADMIN))
+                .requires(Commands.hasPermission(
+                    new PermissionCheck.Require(
+                        Permissions.COMMANDS_ADMIN)))
 
                 .executes(c -> status(c.getSource()))
 
@@ -46,14 +47,14 @@ public final class OptimizerCommands implements ModInitializer {
 
                 .then(Commands.literal("limit")
                     .then(Commands.argument("region",
-                            StringArgumentType.string())
+                            StringArgument.string())
                         .then(Commands.argument("count",
-                                IntegerArgumentType.integer(1, 4096))
+                                IntegerArgument.integer(1, 4096))
                             .executes(c -> limit(
                                 c.getSource(),
-                                StringArgumentType.getString(
+                                StringArgument.getString(
                                     c, "region"),
-                                IntegerArgumentType.getInteger(
+                                IntegerArgument.getInteger(
                                     c, "count"))))))
             );
         });
@@ -77,7 +78,7 @@ public final class OptimizerCommands implements ModInitializer {
     private static int status(CommandSourceStack s) {
         var config = FarmPolicy.CONFIG;
 
-        ok(s, "Entity Optimizer v0.9.0-alpha");
+        ok(s, "Entity Optimizer v0.9.1-alpha");
         ok(s, "Enabled: " + config.enabled());
         ok(s, "Target mode: " + config.targetMode());
         ok(s, "Floodgate installed: "

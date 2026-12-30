@@ -1,12 +1,15 @@
 package lab.optimizer;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.suggestions.SuggestionProviders;
+import net.fabricmc.fabric.api.permission.v1.PermissionContext;
+import net.fabricmc.fabric.api.permission.v1.PermissionPredicates;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -31,26 +34,28 @@ public final class PlayerCommands {
             command(String name) {
 
         return Commands.literal(name)
-            .requires(source ->
-                source.getEntity() instanceof ServerPlayer p
-                && FarmPolicy.target(p)
-                && AutoPolicy.enabled())
+            .requires(PermissionPredicates.custom(
+                context ->
+                    context.get(PermissionContext.ENTITY)
+                        instanceof ServerPlayer p
+                    && canUse(p),
+                true))
 
             .executes(c -> status(c.getSource()))
 
             .then(Commands.literal("limit")
                 .then(Commands.argument("count",
-                    IntegerArgumentType.integer(1, 128))
+                    IntegerArgument.integer(1, 128))
                     .executes(c -> change(
                         c.getSource(),
-                        IntegerArgumentType.getInteger(
+                        IntegerArgument.getInteger(
                             c, "count")))))
 
             .then(Commands.literal("preset")
                 .then(Commands.argument("name",
-                    StringArgumentType.word())
+                    StringArgument.word())
 
-                    .suggests((c, builder) -> {
+                    .suggests(SuggestionProviders.serverOnly((server, c, builder) -> {
                         for (String preset : PRESETS) {
                             if (preset.startsWith(
                                     builder.getRemaining())) {
@@ -58,11 +63,11 @@ public final class PlayerCommands {
                             }
                         }
                         return builder.buildFuture();
-                    })
+                    }))
 
                     .executes(c -> preset(
                         c.getSource(),
-                        StringArgumentType.getString(
+                        StringArgument.getString(
                             c, "name")))))
 
             .then(Commands.literal("reset")
@@ -70,9 +75,15 @@ public final class PlayerCommands {
                     c.getSource(), null)));
     }
 
+    private static boolean canUse(ServerPlayer p) {
+        return FarmPolicy.target(p)
+            && AutoPolicy.enabled();
+    }
+
     private static int status(CommandSourceStack s) {
-        if (!(s.getEntity() instanceof ServerPlayer p)) {
-            return fail(s, "Player only.");
+        if (!(s.getEntity() instanceof ServerPlayer p)
+            || !canUse(p)) {
+            return fail(s, "Not an optimization target.");
         }
 
         int current = AutoPolicy.playerLimit(p);
@@ -115,7 +126,7 @@ public final class PlayerCommands {
             CommandSourceStack s, Integer requested) {
 
         if (!(s.getEntity() instanceof ServerPlayer p)
-            || !FarmPolicy.target(p)) {
+            || !canUse(p)) {
             return fail(s, "Not an optimization target.");
         }
 

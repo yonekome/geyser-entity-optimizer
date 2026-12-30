@@ -4,7 +4,23 @@
 
 <a href="README.ja.md"><img src="docs/images/ui/back-ja.png" alt="READMEに戻る" width="224"></a>
 
-## 0.9.0-alpha — 未リリース
+## 0.9.1-alpha — 2026-12-30
+
+### 対応・改善
+
+- Minecraft 26.4・26.4.1に共通JARで対応
+- 新しいコマンド引数・権限APIに対応
+- 既存の追跡制御とプレイヤー設定を維持
+
+### 動作確認
+
+- 両Minecraftバージョンでの起動・追跡制御
+- 設定の永続化、ヒステリシス、追加追跡の流量制御
+- Minecraft 26.4.1でのGeyser・Floodgate連携
+- ゾンビ500・1,000・2,000体での性能測定
+- 最大12倍のFPS改善
+
+## 0.9.0-alpha — 2026-12-05
 
 ### 追加
 
